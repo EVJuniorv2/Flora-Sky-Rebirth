@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Documentação em desenvolvimento da expansão de Pokémon de Flora Sky Rebirth.">
+<meta name="description" content="Documentação do Flora Sky Rebirth, mod não oficial de Flora Sky em desenvolvimento.">
 <title>Flora Sky Rebirth — Expansão de Pokémon</title>
 <style>
 :root{--bg:#f5f5ee;--paper:#ffffff;--ink:#18342d;--muted:#5a6e64;--line:#dbe3d9;--green:#276449;--dark:#153d30;--light:#e9f1e5;--accent:#d8e8ae;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);scroll-behavior:smooth;scroll-padding-top:90px}
@@ -14,15 +14,19 @@ main{min-width:0}.hero{position:relative;overflow:hidden;background:var(--dark);
 .panel{background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.generation{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;align-items:center;gap:16px;padding:13px 20px;border-bottom:1px solid #edf0eb;font-size:13px}.generation:last-child{border-bottom:0}.generation b{font-weight:650}.generation strong{text-align:right;font-variant-numeric:tabular-nums}.bar{height:8px;border-radius:10px;background:#edf1e9;overflow:hidden}.bar span{display:block;width:var(--p);height:100%;background:#6b9e74;border-radius:10px}.panel-total{display:flex;gap:12px;justify-content:space-between;padding:16px 20px;background:#eaf1e7;font-size:14px;font-weight:750}.note{padding:14px 16px;border-radius:12px;background:#edf1e7;color:#48604c;font-size:13px;line-height:1.6;margin-top:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.mini h3{font-size:17px;margin:0 0 7px;letter-spacing:-.02em}.mini p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}.mini .detail{font-size:12px;font-weight:700;color:var(--green);margin-bottom:9px}.gallery{background:#fff;border:1px dashed #b7c7b2;border-radius:16px;padding:25px;text-align:center;color:var(--muted)}.gallery strong{display:block;font-size:15px;color:var(--ink);margin:0 0 6px}.gallery p{font-size:13px;margin:0;line-height:1.65}.footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;line-height:1.65}.footer a{color:var(--green);font-weight:650;text-underline-offset:3px}
 @media(max-width:830px){.shell{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 20px 40px}.sidebar{position:static}.navtitle,.side-note{display:none}.nav{display:flex;overflow:auto;gap:7px;padding-bottom:4px}.nav a{white-space:nowrap;padding:10px 12px}.nav .sub{padding-left:12px}.hero{padding:32px 25px}.top-inner{padding:14px 20px}}
 @media(max-width:480px){.shell{padding:14px 14px 35px}.top-inner{padding:13px 14px;gap:8px}.brand{font-size:15px;gap:6px}.brand-mark{width:28px;height:28px;font-size:16px}.project-status{font-size:10px}.hero h1{font-size:36px}.hero p{font-size:14px}.stats{gap:7px}.stat{padding:13px 10px}.stat strong{font-size:27px}.stat span{font-size:11px}.section h2{font-size:23px}.grid{grid-template-columns:1fr}.generation{grid-template-columns:85px minmax(0,1fr) 30px;padding:12px 14px;gap:8px}.section-head{flex-wrap:wrap}.tag{font-size:10px}}
+
+[hidden]{display:none!important}
+.nav details{min-width:0}.nav summary{list-style:none;cursor:pointer;padding:12px;border-radius:10px;font-size:14px;font-weight:800;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:9px;user-select:none}.nav summary::-webkit-details-marker{display:none}.nav summary:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:2px;margin-top:-4px;flex-shrink:0}.nav details[open] summary:after{transform:rotate(225deg);margin-top:3px}.nav summary:focus-visible{outline:3px solid #49855d;outline-offset:3px}.nav-children{display:grid;gap:3px;margin-top:7px}.nav-children .sub{display:block}.nav .home-link{display:block}.home-view{margin-bottom:32px}.welcome-info{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;margin-top:18px}.welcome-info h2{margin:0 0 10px;font-size:24px;letter-spacing:-.04em}.welcome-info p{font-size:15px;color:var(--muted);line-height:1.7;max-width:660px;margin:0 0 16px}.welcome-link{display:inline-flex;align-items:center;gap:12px;background:var(--dark);color:white;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:700;text-decoration:none}.welcome-link:hover{background:#276449}.section{padding-top:10px}.section .stats{margin-top:20px;margin-bottom:20px}.section h2{font-size:clamp(29px,4vw,39px)}
+@media(max-width:830px){.nav{display:grid;grid-template-columns:minmax(0,1fr);overflow:visible}.nav-children{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.nav .sub{white-space:normal}.nav .home-link{width:fit-content}.welcome-info{padding:21px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-inner"><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">✳</span> Flora Sky Rebirth</a><span class="project-status">Em desenvolvimento</span></div></header>
 <div class="shell">
-<aside class="sidebar"><p class="navtitle">Documentação</p><nav class="nav" aria-label="Tópicos da expansão"><a class="primary" href="#inicio">Expansão de Pokémon</a><a class="sub" href="#especies">Espécies</a><a class="sub" href="#pokedex">Pokédex expandida</a><a class="sub" href="#formas">Formas alternativas</a><a class="sub" href="#galeria">Registros em jogo</a></nav><div class="side-note">Catálogo preliminar. As informações podem mudar até a versão de lançamento.</div></aside>
-<main id="inicio">
-<section class="hero"><p class="hero-label">Expansão de Pokémon</p><h1>Uma Pokédex<br>mais ampla.</h1><p>Catálogo das espécies e formas presentes nos dados da versão em desenvolvimento de <strong>Flora Sky Rebirth</strong>.</p></section>
-<div class="stats"><div class="stat"><strong>880</strong><span>Números no índice da Pokédex</span></div><div class="stat"><strong>809</strong><span>Espécies da 1ª à 7ª geração</span></div><div class="stat"><strong>71</strong><span>Números adicionais</span></div></div>
+<aside class="sidebar"><p class="navtitle">Documentação</p><nav class="nav" aria-label="Documentação"><a class="home-link" href="#inicio">Início</a><details id="expansion-nav"><summary class="primary">Expansão de Pokémon</summary><div class="nav-children"><a class="sub" href="#especies">Espécies</a><a class="sub" href="#pokedex">Pokédex expandida</a><a class="sub" href="#formas">Formas alternativas</a><a class="sub" href="#galeria">Registros em jogo</a></div></details></nav><div class="side-note">Catálogo preliminar. As informações podem mudar até a versão de lançamento.</div></aside>
+<main id="conteudo">
+<section id="inicio" class="home-view"><div class="hero"><h1>Bem-vindo ao<br>Flora Sky Rebirth.</h1><p>Um mod não oficial de Flora Sky, atualmente em desenvolvimento. Aqui você encontrará as principais informações sobre a ROM, suas expansões e novidades, reunidas em uma documentação organizada.</p></div><div class="welcome-info"><h2>Sobre o projeto</h2><p>A documentação será ampliada conforme o desenvolvimento avança. Comece pela expansão de Pokémon para conhecer as espécies adicionadas, a Pokédex expandida e as formas alternativas.</p><a class="welcome-link" href="#especies">Explorar expansão de Pokémon <span aria-hidden="true">↗</span></a></div></section>
+
 <section id="especies" class="section"><div class="section-head"><div><h2>Espécies expandidas</h2><p>Distribuição das espécies-base identificadas na tabela interna.</p></div><span class="tag">Dados identificados</span></div>
 <div class="panel" aria-label="Espécies por geração">
 <div class="generation"><b>1ª geração</b><div class="bar" aria-hidden="true"><span style="--p:96.8%"></span></div><strong>151</strong></div>
@@ -34,7 +38,7 @@ main{min-width:0}.hero{position:relative;overflow:hidden;background:var(--dark);
 <div class="generation"><b>7ª geração</b><div class="bar" aria-hidden="true"><span style="--p:56.4%"></span></div><strong>88</strong></div>
 <div class="panel-total"><span>Total de espécies-base</span><span>809</span></div></div></section>
 <section id="pokedex" class="section"><div class="section-head"><div><h2>Pokédex expandida</h2><p>O índice interno contém números de 1 a 880, sem lacunas.</p></div><span class="tag">Dados identificados</span></div>
-<div class="grid"><article class="mini"><div class="detail">001–809</div><h3>Espécies-base</h3><p>Entradas das sete primeiras gerações.</p></article><article class="mini"><div class="detail">810–880</div><h3>Entradas adicionais</h3><p>O catálogo inclui variantes regionais, espécies adicionais e registros ainda em revisão.</p></article></div>
+<div class="stats"><div class="stat"><strong>880</strong><span>Números no índice da Pokédex</span></div><div class="stat"><strong>809</strong><span>Espécies da 1ª à 7ª geração</span></div><div class="stat"><strong>71</strong><span>Números adicionais</span></div></div><div class="grid"><article class="mini"><div class="detail">001–809</div><h3>Espécies-base</h3><p>Entradas das sete primeiras gerações.</p></article><article class="mini"><div class="detail">810–880</div><h3>Entradas adicionais</h3><p>O catálogo inclui variantes regionais, espécies adicionais e registros ainda em revisão.</p></article></div>
 <div class="note"><strong>Sobre a contagem:</strong> os 880 números foram identificados nos dados internos da ROM de desenvolvimento. A exibição e os registros individuais na Pokédex do jogo ainda precisam de conferência. As formas que compartilham o mesmo número não aumentam essa contagem.</div></section>
 <section id="formas" class="section"><div class="section-head"><div><h2>Formas alternativas</h2><p>Exemplos encontrados nos dados internos, organizados por categoria.</p></div><span class="tag">Dados identificados</span></div>
 <div class="grid"><article class="mini"><h3>Variantes regionais</h3><p>Entradas adicionais de Meowth, Vulpix, Growlithe e Zorua.</p></article><article class="mini"><h3>Formas da mesma espécie</h3><p>Registros adicionais de Deoxys, Oricorio, Lycanroc, Giratina e Shaymin.</p></article><article class="mini"><h3>Variações de tipo e aparência</h3><p>Entradas de formas de Arceus, Silvally e Vivillon.</p></article><article class="mini"><h3>Catalogação visual</h3><p>Os nomes específicos das formas e suas imagens serão detalhados conforme a conferência no jogo.</p></article></div></section>
@@ -42,9 +46,22 @@ main{min-width:0}.hero{position:relative;overflow:hidden;background:var(--dark);
 <footer class="footer">Flora Sky Rebirth · Catálogo de desenvolvimento. Esta documentação não disponibiliza a ROM. <a href="https://github.com/EVJuniorv2/Flora-Sky-Rebirth">Repositório do site</a></footer>
 </main></div>
 <script>
-const links=[...document.querySelectorAll('.nav .sub')];
-const update=()=>{let current=null;for(const a of links){const sec=document.querySelector(a.hash);if(sec&&sec.getBoundingClientRect().top<=150)current=a;}for(const a of links){a.classList.toggle('active',a===current);if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}};
-addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+const home=document.getElementById('inicio');
+const topics=[...document.querySelectorAll('main>.section')];
+const expansion=document.getElementById('expansion-nav');
+const links=[...document.querySelectorAll('.nav a')];
+function route(){
+ const hash=location.hash.slice(1);
+ const selected=topics.find(section=>section.id===hash);
+ home.hidden=!!selected;
+ topics.forEach(section=>{section.hidden=section!==selected});
+ links.forEach(a=>{const active=a.hash==='#'+(selected?selected.id:'inicio');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(selected)expansion.open=true;
+ document.title='Flora Sky Rebirth'+(selected?' — '+selected.querySelector('h2').textContent:' — Início');
+ window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('hashchange',route);
+route();
 </script>
 </body>
 </html>
