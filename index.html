@@ -203,6 +203,11 @@ button,input,select{font:inherit}.top-tools{display:flex;align-items:center;gap:
 #species-card .stat-profile strong{white-space:nowrap}
 #species-card .sample-abilities.single-ability{align-self:stretch;width:100%;min-width:0;max-width:none}
 #species-card .sample-abilities.single-ability>div{text-align:center}
+/* Held item slots adapt to text width; names never split. */
+#species-card .held-data dl{display:flex;flex-wrap:wrap;align-items:stretch;gap:0 10px}
+#species-card .held-data dl>div{flex:1 1 max-content;min-width:0;max-width:100%;flex-wrap:wrap;column-gap:7px;row-gap:2px}
+#species-card .held-data dt{flex:0 0 auto;white-space:nowrap}
+#species-card .held-data dd{flex:0 0 auto;min-width:0;max-width:100%;margin-left:auto;white-space:nowrap;overflow-wrap:normal;word-break:normal}
 </style>
 </head>
 <body>
