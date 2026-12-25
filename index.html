@@ -246,6 +246,10 @@ html[data-theme="dark"] #species-card .held-data .held-help{color:#ff8181}
 @media(max-width:1120px) and (min-width:831px), (max-width:650px){#pokedex-entry{grid-template-columns:80px minmax(0,1fr);grid-template-areas:"portrait identity" "facts facts" "description description";gap:8px 10px;padding:12px}.dex-portrait{min-height:80px}.dex-sprite{--dex-sprite-size:64px}.dex-description{border-left:0;padding:9px 0 0;border-top:1px solid var(--line)}}
 @media(max-width:360px){#pokedex-entry{grid-template-columns:64px minmax(0,1fr);padding:9px;gap:8px}.dex-identity h3{font-size:23px}.dex-facts{column-gap:7px}.dex-facts dt{font-size:12px}.dex-facts dd{font-size:13px}.dex-description p{font-size:15px}}
 .pokedex-catalog{margin-bottom:11px}.pokedex-catalog #pokedex-entry{margin-bottom:0}.dex-identity h3{overflow-wrap:anywhere}.dex-facts dd{white-space:normal;overflow-wrap:anywhere}.dex-entry-language{font-size:12px;color:var(--muted);margin-top:5px}.dex-no-result{grid-column:1/-1;margin:0;text-align:center;font-size:15px;color:var(--muted);padding:13px 0}
+/* Type emblems captured from the ROM, with native pixel artwork. */
+#species-card .type-chips .rom-type-icon,.dex-identity .type-chips .rom-type-icon{--type-w:64px;--type-h:32px;display:inline-block;width:var(--type-w);height:var(--type-h);flex:0 0 var(--type-w);padding:0;border-radius:0;background-image:url("assets/pokedex-type-icons.png");background-repeat:no-repeat;background-size:calc(var(--type-w) * 18) var(--type-h);background-position:calc(var(--type-w) * var(--type-index) * -1) 0;image-rendering:pixelated;vertical-align:middle}
+#species-card .type-chips,.dex-identity .type-chips{align-items:center;gap:4px}
+@media(max-width:640px){#species-card .type-chips .rom-type-icon,.dex-identity .type-chips .rom-type-icon{--type-w:48px;--type-h:24px}}
 </style>
 </head>
 <body>
@@ -313,6 +317,11 @@ const staticNodes=[];const walker=document.createTreeWalker(document.body,NodeFi
 const staticAttrs=[];document.querySelectorAll('[aria-label],[title],[placeholder],[alt]').forEach(el=>{if(el.closest('#species-card'))return;['aria-label','title','placeholder','alt'].forEach(attr=>{if(el.hasAttribute(attr))staticAttrs.push([el,attr,el.getAttribute(attr)])})});
 const typeNames={0:'Normal',1:'Fighting',2:'Flying',3:'Poison',4:'Ground',5:'Rock',6:'Bug',7:'Ghost',8:'Steel',10:'Fire',11:'Water',12:'Grass',13:'Electric',14:'Psychic',15:'Ice',16:'Dragon',17:'Dark',23:'Fairy'};
 const typeClasses={0:'normal',1:'fighting',2:'flying',3:'poison',4:'ground',5:'rock',6:'bug',7:'ghost',8:'steel',10:'fire',11:'water',12:'grass',13:'electric',14:'psychic',15:'ice',16:'dragon',17:'dark',23:'fairy'};
+const romTypeIconIndices={"0":0,"1":1,"2":2,"3":3,"4":4,"5":5,"6":6,"7":7,"8":8,"10":9,"11":10,"12":11,"13":12,"14":13,"15":14,"16":15,"17":16,"23":17};
+function typeIcon(id,isFormType=false){
+ const name=typeNames[id]||'—',index=romTypeIconIndices[id],label=isFormType?t('Tipo da forma')+': '+name:name;
+ return index===undefined?'<span class="type-'+(typeClasses[id]||'normal')+'">'+esc(name)+'</span>':'<span class="rom-type-icon" role="img" aria-label="'+esc(name)+'" title="'+esc(label)+'" style="--type-index:'+index+'"></span>';
+}
 const growthNames=['Médio Rápido','Errático','Flutuante','Médio Lento','Rápido','Lento'],growthTotals=[1000000,600000,1640000,1059860,800000,1250000];const colorNames=['Vermelho','Azul','Amarelo','Verde','Preto','Marrom','Roxo','Cinza','Branco','Rosa'];
 const eggNames=['—','Monster','Water 1','Bug','Flying','Field','Fairy','Grass','Human-Like','Water 3','Mineral','Amorphous','Water 2','Ditto','Dragon','Undiscovered'];
 const order=[0,1,2,4,5,3],statNames=['HP','Attack','Defense','Speed','Sp. Attack','Sp. Defense'];const axes=['HP','ATK','DEF','SPA','SPD','SPE'];
@@ -412,7 +421,7 @@ function renderSpecies(){if(!filtered.length){card.innerHTML='<p>'+esc(t('Nenhum
  const evs=group('EV Yield',order.map(i=>[statNames[i],ev[i]]),'ev-data');
  const spritePage=Math.floor((n-1)/112),spriteIndex=mega?mega.sprite:internal?chosen.sprite%96:(n-1)%112,spriteCols=mega?8:16,spritePath=mega?'assets/pokedex-mega-sprites.png':internal?'assets/pokedex-forms-'+Math.floor(chosen.sprite/96)+'.png':'assets/pokedex-sprites-'+spritePage+'.png';
  const sprite='<span class="species-sprite'+(mega?' mega-sprite':internal?' alternate-sprite':'')+'" role="img" aria-label="'+esc(displayName)+'" style="background-image:url('+spritePath+');background-position:'+(-(spriteIndex%spriteCols)*64)+'px '+(-Math.floor(spriteIndex/spriteCols)*64)+'px"></span>';
- card.innerHTML='<div class="sample-identity"><div class="species-heading">'+sprite+'<div class="species-heading-text"><div class="species-meta"><small>#'+pad(n)+' · '+esc(groupLabel(n))+'</small>'+megaControls(forms,mega)+formControls(options,chosen,mega)+'</div><div class="species-title-line"><h3>'+esc(displayName)+'</h3><div class="type-chips">'+[...new Set(types)].map(x=>'<span class="type-'+(typeClasses[x]||'normal')+'"'+(internal&&chosen.displayType!==undefined?' title="'+esc(t('Tipo da forma'))+'"':'')+'>'+esc(typeNames[x]||'—')+'</span>').join('')+'</div></div></div></div><div class="sample-bst"><small>BST</small><strong>'+bst+'</strong></div></div><div class="sample-body"><div class="sample-primary">'+chart+ab+'<div class="sample-full-data">'+species+'</div></div><div class="sample-secondary"><div class="sample-full-data">'+train+egg+held+evs+'</div></div></div>';
+ card.innerHTML='<div class="sample-identity"><div class="species-heading">'+sprite+'<div class="species-heading-text"><div class="species-meta"><small>#'+pad(n)+' · '+esc(groupLabel(n))+'</small>'+megaControls(forms,mega)+formControls(options,chosen,mega)+'</div><div class="species-title-line"><h3>'+esc(displayName)+'</h3><div class="type-chips">'+[...new Set(types)].map(x=>typeIcon(x,internal&&chosen.displayType!==undefined)).join('')+'</div></div></div></div><div class="sample-bst"><small>BST</small><strong>'+bst+'</strong></div></div><div class="sample-body"><div class="sample-primary">'+chart+ab+'<div class="sample-full-data">'+species+'</div></div><div class="sample-secondary"><div class="sample-full-data">'+train+egg+held+evs+'</div></div></div>';
  const at=filtered.indexOf(selected);prev.disabled=at<=0;next.disabled=at<0||at>=filtered.length-1;
 }
 function normalize(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
@@ -474,7 +483,7 @@ function renderPokedexEntry(){
  const national=pokedexSelected,d=catalog.species[national-1],[hoenn,entry]=pokedexEntries[national-1],name=nameOf(national);
  const page=Math.floor((national-1)/112),spriteIndex=(national-1)%112;
  const portrait='<div class="dex-portrait"><span class="dex-sprite" role="img" aria-label="'+esc(name)+'" style="background-image:url(assets/pokedex-sprites-'+page+'.png);--dex-x:'+(-(spriteIndex%16))+';--dex-y:'+(-Math.floor(spriteIndex/16))+'"></span></div>';
- const identity='<div class="dex-identity"><small>'+esc(groupLabel(national))+'</small><h3>'+esc(name)+'</h3><div class="type-chips">'+[...new Set(d[5])].map(id=>'<span class="'+typeClasses[id]+'-type">'+esc(typeNames[id])+'</span>').join('')+'</div></div>';
+ const identity='<div class="dex-identity"><small>'+esc(groupLabel(national))+'</small><h3>'+esc(name)+'</h3><div class="type-chips">'+[...new Set(d[5])].map(id=>typeIcon(id)).join('')+'</div></div>';
  const facts='<dl class="dex-facts">'+[[t('Nº Nacional'),'#'+pad(national)],[t('Nº Hoenn'),hoenn?'#'+pad(hoenn):'???'],[t('Categoria'),d[1]||'—'],[t('Cor'),t(colorNames[d[17]]||'—')],[t('Altura'),d[2]==null?'—':fmt(d[2]/10)+' m'],[t('Peso'),d[3]==null?'—':fmt(d[3]/10)+' kg']].map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>';
  const entryText=t(entry),originalPt=lang!=='pt'&&entryText===entry;
  const description='<div class="dex-description"><h4>'+esc(t('Descrição da Pokédex'))+'</h4><p'+(originalPt?' lang="pt-BR"':'')+'>'+esc(entryText)+'</p>'+(originalPt?'<small class="dex-entry-language">'+esc(t('Descrição original em português'))+'</small>':'')+'</div>';
