@@ -388,6 +388,33 @@ html[data-theme="dark"] #species-card .held-data .held-help{color:#ff8181}
 
 #golpes .move-final .move-flag-active{justify-content:flex-start;gap:8px}#golpes .move-final .move-flag-check{color:var(--green);font:700 16px Arial,sans-serif;flex:0 0 15px;text-align:center}#golpes .move-final .move-flag-active>span:last-child{color:var(--ink)}#golpes .move-final .move-variant-cols:has(>.move-variant-col:empty) .move-variant-col:not(:empty){border-left:0;padding-left:0}
 #golpes .move-catalog{max-width:840px;margin:0 auto}#golpes .move-catalog .catalog-shortcuts{justify-content:space-between}#golpes .move-final .model-metrics dd{overflow-wrap:normal;font-size:clamp(17px,2vw,23px)}#golpes .move-final .model-effect strong{overflow-wrap:anywhere}#golpes .move-final .move-flag-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}#golpes .move-final .move-synergy-list dd{overflow-wrap:anywhere}@media(max-width:650px){#golpes .move-final .move-flag-grid{grid-template-columns:1fr}#golpes .move-final .model-metrics dd{font-size:17px}}
+
+/* Move card type palette: the accent feeds the border, metric boxes and synergy panel. */
+#golpes .move-final{--move-accent-light:#888b76;--move-accent-dark:#b9bba4;--move-color:var(--move-accent-light);--move-soft:color-mix(in srgb,var(--move-color) 19%,var(--paper));--move-edge:color-mix(in srgb,var(--move-color) 48%,var(--line));--move-label:color-mix(in srgb,var(--move-color) 30%,var(--ink))}
+#golpes .move-final.normal{--move-accent-light:#888b76;--move-accent-dark:#b9bba4}
+#golpes .move-final.fighting{--move-accent-light:#b96748;--move-accent-dark:#e39a7d}
+#golpes .move-final.flying{--move-accent-light:#8277bf;--move-accent-dark:#b9aafa}
+#golpes .move-final.poison{--move-accent-light:#9754aa;--move-accent-dark:#d29be7}
+#golpes .move-final.ground{--move-accent-light:#b38b40;--move-accent-dark:#e0bc72}
+#golpes .move-final.rock{--move-accent-light:#9e853b;--move-accent-dark:#ccba70}
+#golpes .move-final.bug{--move-accent-light:#83952c;--move-accent-dark:#bbce65}
+#golpes .move-final.ghost{--move-accent-light:#7456a1;--move-accent-dark:#b6a1e5}
+#golpes .move-final.steel{--move-accent-light:#71879d;--move-accent-dark:#aac0d5}
+#golpes .move-final.fire{--move-accent-light:#c96541;--move-accent-dark:#ec9877}
+#golpes .move-final.water{--move-accent-light:#4886bf;--move-accent-dark:#85b8ec}
+#golpes .move-final.grass{--move-accent-light:#55985c;--move-accent-dark:#90cf94}
+#golpes .move-final.electric{--move-accent-light:#b18b1f;--move-accent-dark:#e5c65e}
+#golpes .move-final.psychic{--move-accent-light:#cb5b8c;--move-accent-dark:#f19bbd}
+#golpes .move-final.ice{--move-accent-light:#419ca7;--move-accent-dark:#8dd6df}
+#golpes .move-final.dragon{--move-accent-light:#7055bc;--move-accent-dark:#b29bf2}
+#golpes .move-final.dark{--move-accent-light:#716154;--move-accent-dark:#b5a393}
+#golpes .move-final.fairy{--move-accent-light:#c16a9f;--move-accent-dark:#f0add7}
+:root[data-theme=dark] #golpes .move-final{--move-color:var(--move-accent-dark);--move-soft:color-mix(in srgb,var(--move-color) 17%,var(--paper));--move-edge:color-mix(in srgb,var(--move-color) 43%,var(--line))}
+#golpes .move-final .model-metrics>div{background:var(--move-soft);box-shadow:inset 0 0 0 1px var(--move-edge)}
+#golpes .move-final .model-metrics dt{color:var(--move-label)}
+#golpes .move-final .move-synergy-panel{background:var(--move-soft);border-color:var(--move-edge)}
+#golpes .move-final .move-synergy-panel h4,#golpes .move-final .move-synergy-panel .move-synergy-list dt{color:var(--move-label)}
+#golpes .move-final .move-synergy-panel .move-synergy-list dd{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -730,7 +757,7 @@ function moveSampleRender(){
  if(!m){moveSampleGrid.innerHTML='<p class="catalog-empty">'+esc(t(moveSampleData.length?'Nenhum registro encontrado':'Catálogo de golpes indisponível'))+'</p>';return;}
  const [id,name,bytes,desc,effects,synergies,extraFlags,crit]=m;const [script,power,type,accuracy,pp,chance,target,priority,flags,arg1,split,arg2]=bytes;
  const label=x=>esc(t(x));const dualType=id===560&&Object.prototype.hasOwnProperty.call(typeNames,arg2)?arg2:undefined;
- const typeStyle=type===10?'fire':type===13?'electric':type===12?'grass':type===1?'fighting':'normal';
+ const typeStyle=typeClasses[type]||'normal';
  const fact=(k,v,tooltip='')=>'<div'+(tooltip?' title="'+esc(tooltip)+'"':'')+'><dt>'+label(k)+'</dt><dd>'+esc(v)+'</dd></div>';
  const row=k=>'<div class="move-flag move-flag-active"><span class="move-flag-check" aria-hidden="true">✓</span><span>'+label(k)+'</span></div>';
  let powerText=split===2?'—':script===70?t('Nocaute'):[1,44,178].includes(script)?t('Dano fixo'):power<=1||moveVariablePower.has(id)&&power<=1?t('Variável'):power;
