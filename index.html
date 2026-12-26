@@ -598,7 +598,7 @@ html[data-theme="dark"] #species-card .held-data .held-help{color:#ff8181}
 <script src="assets/tutor-catalog-v1.js"></script>
 <script src="assets/tm-catalog-v1.js"></script>
 <dialog class="form-dialog image-dialog" id="capture-dialog" aria-labelledby="capture-title"><div class="dialog-inner"><header class="dialog-head"><h3 id="capture-title"></h3><button type="button" class="dialog-close" aria-label="Fechar">×</button></header><img id="capture-large" alt=""></div></dialog>
-<script src="./mechanics-expansion.js?v=20261226-3"></script>
+<script src="./mechanics-expansion.js?v=20261226-4"></script>
 <script>
 const catalog=JSON.parse(document.getElementById('catalog-data').textContent);
 const megaCatalog=JSON.parse(document.getElementById('mega-data').textContent);
@@ -624,7 +624,7 @@ function localize(text){const direct=t(text);if(direct!==text||lang==='pt')retur
 }
 const home=document.getElementById('inicio'),topics=[...document.querySelectorAll('main>.section')],links=[...document.querySelectorAll('.nav a')];
 function pageTitle(){const selected=topics.find(s=>s.id===location.hash.slice(1));document.title='Flora Sky Rebirth — '+(selected?selected.querySelector('h2').textContent:t('Início'))}
-function route(){const selected=topics.find(s=>s.id===location.hash.slice(1));home.hidden=!!selected;topics.forEach(s=>{s.hidden=s!==selected});links.forEach(a=>{const active=a.hash==='#'+(selected?selected.id:'inicio');a.classList.toggle('active',active);if(active){a.setAttribute('aria-current','page');const group=a.closest('details');if(group)group.open=true}else a.removeAttribute('aria-current')});pageTitle();window.scrollTo({top:0,behavior:'instant'})}
+function route(){const selected=topics.find(s=>s.id===location.hash.slice(1));home.hidden=!!selected;topics.forEach(s=>{s.hidden=s!==selected});links.forEach(a=>{const direct=a.hash==='#'+(selected?selected.id:'inicio'),active=direct||Boolean(selected?.dataset.mechanicsCategory&&a.hash==='#'+selected.dataset.mechanicsCategory);a.classList.toggle('active',active);if(active){a.setAttribute('aria-current',direct?'page':'location');const group=a.closest('details');if(group)group.open=true}else a.removeAttribute('aria-current')});pageTitle();window.scrollTo({top:0,behavior:'instant'})}
 const staticNodes=[];const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walker.nextNode()){const n=walker.currentNode;if(n.parentElement.closest('script,style,#species-card,#dex-select,#site-lang,#ability-card,#ability-select'))continue;if(n.nodeValue.trim())staticNodes.push([n,n.nodeValue])}
 const staticAttrs=[];document.querySelectorAll('[aria-label],[title],[placeholder],[alt]').forEach(el=>{if(el.closest('#species-card'))return;['aria-label','title','placeholder','alt'].forEach(attr=>{if(el.hasAttribute(attr))staticAttrs.push([el,attr,el.getAttribute(attr)])})});
 const typeNames={0:'Normal',1:'Fighting',2:'Flying',3:'Poison',4:'Ground',5:'Rock',6:'Bug',7:'Ghost',8:'Steel',10:'Fire',11:'Water',12:'Grass',13:'Electric',14:'Psychic',15:'Ice',16:'Dragon',17:'Dark',23:'Fairy'};
