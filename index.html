@@ -480,10 +480,10 @@ html[data-theme="dark"] #species-card .held-data .held-help{color:#ff8181}
 .evo-arrow b{font-size:23px;line-height:1;font-weight:400}
 .evo-card .evo-tag{font-size:12px;color:var(--muted);font-weight:700;text-align:center}
 .evo-h-tree{display:flex;align-items:center;justify-content:center;flex:1;min-width:0}
-.evo-h-tree>.evo-node{flex:0 1 75px}
+.evo-h-tree>.evo-node{flex:0 0 75px;width:75px}.evo-h-tree>.evo-node .rom-type-icon{--type-w:32px;--type-h:16px}
 .evo-h-children{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
 .evo-h-edge{display:flex;align-items:center;gap:2px;min-width:0;flex:1}
-.evo-h-tree .evo-arrow{flex:1 1 45px}
+.evo-h-edge>.evo-arrow{flex:0 0 64px}.evo-h-edge>.evo-h-tree{flex:1 1 auto}
 .evo-card.model-e1 .evo-h-children.multi{border-left:1px solid var(--evo-accent);padding-left:4px}
 .evo-v-tree{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
 .evo-v-tree>.evo-node{background:var(--evo-soft);border:1px solid var(--line);border-radius:9px;min-width:82px}
@@ -538,8 +538,8 @@ html[data-theme="dark"] #species-card .held-data .held-help{color:#ff8181}
 .evo-destination .evo-node{--evo-sprite-size:57px}
 .evo-destination .evo-tag{border-top:1px solid var(--line);width:100%;padding-top:5px;overflow-wrap:anywhere}
 .evo-card .evo-node-text{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
-@container(max-width:365px){.evo-card{padding:8px}.evo-node{padding:2px;--evo-sprite-size:43px}.evo-node strong{font-size:14px}.evo-condition{font-size:12px}.evo-card .rom-type-icon{--type-w:30px;--type-h:15px}.evo-h-tree>.evo-node{flex-basis:56px}.evo-h-tree .evo-arrow{flex-basis:36px}.evo-path>.evo-node{flex-basis:56px;--evo-sprite-size:40px}.evo-stage .evo-node{--evo-sprite-size:45px}.evo-focus{grid-template-columns:minmax(67px,.8fr) minmax(0,1.6fr)}.evo-focus>.evo-node{--evo-sprite-size:47px}.evo-focus-option .evo-node{--evo-sprite-size:42px}}
-@container(max-width:305px){.evo-h-tree,.evo-h-edge,.evo-path{flex-direction:column}.evo-card.model-e1 .evo-h-children.multi{border-left:0;border-top:1px solid var(--evo-accent);padding:3px}.evo-h-tree .evo-arrow,.evo-path>.evo-arrow{flex:auto}.evo-h-tree .evo-arrow b,.evo-path>.evo-arrow b{transform:rotate(90deg)}.evo-h-tree>.evo-node,.evo-path>.evo-node{flex:auto}.evo-transition{gap:2px;grid-template-columns:minmax(0,1fr) minmax(52px,.85fr) minmax(0,1fr)}}
+@container(max-width:365px){.evo-card{padding:8px}.evo-node{padding:2px;--evo-sprite-size:43px}.evo-node strong{font-size:14px}.evo-condition{font-size:12px}.evo-card .rom-type-icon{--type-w:30px;--type-h:15px}.evo-h-tree>.evo-node{flex-basis:58px;width:58px}.evo-h-tree>.evo-node .rom-type-icon{--type-w:25px;--type-h:12.5px}.evo-h-edge>.evo-arrow{flex-basis:43px}.evo-path>.evo-node{flex-basis:56px;--evo-sprite-size:40px}.evo-stage .evo-node{--evo-sprite-size:45px}.evo-focus{grid-template-columns:minmax(67px,.8fr) minmax(0,1.6fr)}.evo-focus>.evo-node{--evo-sprite-size:47px}.evo-focus-option .evo-node{--evo-sprite-size:42px}}
+@container(max-width:305px){.evo-h-tree,.evo-h-edge,.evo-path{flex-direction:column}.evo-card.model-e1 .evo-h-children.multi{border-left:0;border-top:1px solid var(--evo-accent);padding:3px}.evo-h-tree .evo-arrow,.evo-path>.evo-arrow{flex:auto}.evo-h-tree .evo-arrow b,.evo-path>.evo-arrow b{transform:rotate(90deg)}.evo-h-tree>.evo-node,.evo-path>.evo-node{flex:auto;width:auto}.evo-transition{gap:2px;grid-template-columns:minmax(0,1fr) minmax(52px,.85fr) minmax(0,1fr)}}
 
 </style>
 </head>
